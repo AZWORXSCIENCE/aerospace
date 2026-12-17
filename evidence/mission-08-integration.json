@@ -1,0 +1,117 @@
+{
+  "mission": "08",
+  "repository": "aerospace",
+  "provenance": {
+    "input": "Founder-supplied Gemini research handoff; ChatGPT engineering integration only",
+    "archive": "AZWORXSCIENCE-Aerospace-Mission08.zip",
+    "archive_sha256": "492925179ca7cfa6a118ef74af558706f4f65fe22c24924af5e62ea487e69089",
+    "source_rights_review": "pending",
+    "scientific_human_review": "pending"
+  },
+  "validation_level": "L0",
+  "license": "NOASSERTION",
+  "core_revision": "538f9dc36969837593076d0c4921b22f181a10e8",
+  "schema_version": "1.2.0",
+  "inventory": {
+    "atmosphere": {
+      "id": "aerospace.fundamentals.atmosphere",
+      "prerequisites": [
+        "earth-science.atmosphere.weather-climate",
+        "physics.measurement.si-units"
+      ]
+    },
+    "aerodynamics": {
+      "id": "aerospace.fundamentals.aerodynamics",
+      "prerequisites": [
+        "aerospace.fundamentals.atmosphere",
+        "physics.mechanics.newtons-second-law"
+      ]
+    },
+    "flight-forces": {
+      "id": "aerospace.fundamentals.flight-forces",
+      "prerequisites": [
+        "aerospace.fundamentals.aerodynamics",
+        "math.geometry.vectors-2d"
+      ]
+    },
+    "flight-stability": {
+      "id": "aerospace.fundamentals.flight-stability",
+      "prerequisites": [
+        "aerospace.fundamentals.flight-forces"
+      ]
+    },
+    "orbital-mechanics": {
+      "id": "aerospace.fundamentals.orbital-mechanics",
+      "prerequisites": [
+        "astronomy.mechanics.gravitation-orbits",
+        "physics.mechanics.energy-conservation"
+      ]
+    },
+    "satellite-motion": {
+      "id": "aerospace.fundamentals.satellite-motion",
+      "prerequisites": [
+        "aerospace.fundamentals.orbital-mechanics"
+      ]
+    }
+  },
+  "handoff_sha256": {
+    "CONCEPT_DEPENDENCIES.json": "57178a88ff5e5039bda1994058ff9f8eae3ad92df9018efcc515f17a5656ee0e",
+    "MANIFEST.json": "6f54ea279cc5644c5c67ea1d7b4592fa2dd384354a8d6cb9b90ba5608be6f758",
+    "REFERENCES.bib": "c51d305f1e0cb49ab9c1f2a22f527d12534d5747c76686121921b7f416be04e6",
+    "RESEARCH_SUMMARY.md": "3f9535236dac6984f665e8465813eab96339ee611704398e3ad4a2f50587d144",
+    "SOURCE_REGISTRY.json": "f81e8affaad2cd4fe45c4f5433fae271d043de37906dfdf176f6ad87dee19b78",
+    "concepts/aerodynamics/concept.json": "d92035ff1a33960f7a25c67648a3cb0e5f4a63d4cb7cf228fbe380c99527027d",
+    "concepts/aerodynamics/derivation.md": "a2b29ce37b626c31c2ceea95bedd495ef7d6c02fa66dff72dcdbec71a728d4fa",
+    "concepts/aerodynamics/evidence.md": "83785058f47c70dd05bf6e0e807ee7389b78811c61d41c819b6f9ef7684fa52e",
+    "concepts/aerodynamics/examples.py": "d096fea4c267d5532c6a8abfcf9e3abbcc641104e8a596060ddb236811101a40",
+    "concepts/aerodynamics/learn.id.md": "6277bef25e29eabcc3dc22bb825b18c04aef153851ffb07a88fc0456979a57b5",
+    "concepts/aerodynamics/references.bib": "89e9e4d8d6c5476985ae256af02674710033a246cd1bd72394ddc1c33e8b3137",
+    "concepts/aerodynamics/test_cases.json": "9326fef8fe6c9f35eda17db7f29b67ae15d37b409666b604e2ef9f470df14ba7",
+    "concepts/aerodynamics/theory.md": "43500eee5a54a845a455db9f1b912a74c698431896a004cd570cfa860667ebfd",
+    "concepts/atmosphere/concept.json": "f62a26dab615a5085e4aed1005f92dd16ed2b93872f04ff10d7f3b3ec419021a",
+    "concepts/atmosphere/derivation.md": "b97297816f5c528c692bc71f5c2c71d7308e7de6b354356635c55f1f3d8b0e28",
+    "concepts/atmosphere/evidence.md": "9a4f15df5e22b01abdd97e2e4f3948a2b87f940fb7d4b9111a2123abd4fe2f69",
+    "concepts/atmosphere/examples.py": "ea5e1549e9ca58cfcc02d8a7c05a4346155a586ae1d5542ded4677f55633b1fb",
+    "concepts/atmosphere/learn.id.md": "b3e8c86849dbff3e6d23082bec6281ad4d21b41b030e50df4ea6ba533d0a32a1",
+    "concepts/atmosphere/references.bib": "9d865b69a9c1c78b493f79a4c8002e791be8a923ad08bd6e3e2238a218bc561b",
+    "concepts/atmosphere/test_cases.json": "1542a62b8e3346cee629347b53a13fc8da316eb8d00041f80245ff9f66c6d511",
+    "concepts/atmosphere/theory.md": "8c67dadc2a3e1e127b0c850bfb82bb7ae30d3362e45743b78dfec3a048a79d48",
+    "concepts/flight-forces/concept.json": "bd6c9c2c6621ea4862af323296cf1cd9ee81cae4b62e054c72dff5103be0001d",
+    "concepts/flight-forces/derivation.md": "2c6744183edaea73a67038fc9b76deb4248ab865ed2df97d2dfeb343dd963326",
+    "concepts/flight-forces/evidence.md": "9fba03fad02328082db06a70fe8367e0e36a97eb9a01925535996a815cc47b57",
+    "concepts/flight-forces/examples.py": "5639a3be0737a4aa88b136d0cd51ba23301889bbf4876c17600f8a9e7b8b8d82",
+    "concepts/flight-forces/learn.id.md": "910f6235c874d14049f136e5438da9a87cfa6c27e78228ee148366faca93816b",
+    "concepts/flight-forces/references.bib": "be0b7e4db3b12e082d767fe2bf7f88c01219f3bccccd82094dfd42a7dede051f",
+    "concepts/flight-forces/test_cases.json": "edd990d8e9fb08dec4d89648085586756df4404bed8fe84841a563cfa91d1f7d",
+    "concepts/flight-forces/theory.md": "35ec63f12db4c14a88b86da179c92b90a0e9be8a664dda85a0f44bb102c4ac9c",
+    "concepts/flight-stability/concept.json": "8318eac1727a4c85b13330c1576a76613d770ef481c4661a4c28553c5764f05c",
+    "concepts/flight-stability/derivation.md": "85ef64dd588f7701ddcc8ac2e32108a9409810c0637f62e0d7b40e9ff3ad80f7",
+    "concepts/flight-stability/evidence.md": "13e7351571ef7baa579324248648b2a5d8eccab897e6d35e52e821e890dd6eb0",
+    "concepts/flight-stability/examples.py": "44fa3fcf081526758bdb94507b75ba635dbecea0979e6891b209add574a75689",
+    "concepts/flight-stability/learn.id.md": "97c0550c109770778fe17689384840c0aa9b06778662b66aad7c1cb23d59bba2",
+    "concepts/flight-stability/references.bib": "c659071527b160b205bb8e318c747beba5523e00e151d24d7dda4d5ebfa9296f",
+    "concepts/flight-stability/test_cases.json": "27a5e3f5a2df0c661618f03b0147c50ce3b8e15296d81be2d632f62e6d0d32b3",
+    "concepts/flight-stability/theory.md": "912566940470e6e0ac69c0d7b1563d66d3ea9e849771e938bb272b9f2edfbeca",
+    "concepts/orbital-mechanics/concept.json": "2a64cda00a3c84038441a53fdc22f19e3a6de2c9532291f2342ff7f65635f948",
+    "concepts/orbital-mechanics/derivation.md": "75db81b5233fabc014ec368ca79b5907cccb7d3d363d4c84694538dbb3041631",
+    "concepts/orbital-mechanics/evidence.md": "b5c407ec7f7f427e955f28cebac1b024ea1bb8742210466bed2af6ad597af4ed",
+    "concepts/orbital-mechanics/examples.py": "36f26f1694e889138692dc133300e9dcfb53991db49aa0720359cd54fede8aa7",
+    "concepts/orbital-mechanics/learn.id.md": "2ca09d7cedff9261933ace8c6ae69ecd331f74436af7e305332381ec4e37965f",
+    "concepts/orbital-mechanics/references.bib": "bae399f0832e1625ef6734a9fd3de59368b1418351f6ba989bc6209d6337654a",
+    "concepts/orbital-mechanics/test_cases.json": "56739240ec7df33087729705e3ba61afc86f22d13a83bde966fb820b1517be6b",
+    "concepts/orbital-mechanics/theory.md": "c636310939dc9abaa15a1be240a87afe2a78eff1c73f1d69a8882545b3dcec8b",
+    "concepts/satellite-motion/concept.json": "f82488bed95df150007220da5f5915aa2369c3483f4cd7163b393d75d9578d35",
+    "concepts/satellite-motion/derivation.md": "e94f86a15d1ea963d490a816628c25da812dcc06da48e73a0afa8fe0a35d4950",
+    "concepts/satellite-motion/evidence.md": "90b1046ddaf524bf005c90365d9775122bceb3d2e85e0f12f4c28affcbc43ff0",
+    "concepts/satellite-motion/examples.py": "e9904ccf33692d44fc488f9de4549ebb5e5c2f80e7876a2d84b6635f2cafeb29",
+    "concepts/satellite-motion/learn.id.md": "d3ad26c62859e428c58ae21d0a4e94bce91f0ea1f31c47a7dc40a683e3997d52",
+    "concepts/satellite-motion/references.bib": "c78e54e3e1c2e11e3434921f5a00f41c0244ac4df15d991dfd938b186683bc6e",
+    "concepts/satellite-motion/test_cases.json": "18c21f632f7836bef2145459a6214b0002f06dde27b7a8955b45729bffa04f6f",
+    "concepts/satellite-motion/theory.md": "2cf53c3e06d2596114e6466411e5557ea5aa0463f74cf0bdc9f3dc98ffd812f1"
+  },
+  "expected_test_cases": 72,
+  "local_environment": {
+    "python": "3.12.16"
+  },
+  "verified_scope": "ZIP integrity, UTF-8, strict JSON, official Core validator, manifest case execution, bibliography key parity, canonical ID and prerequisite matches. Not validation of external publications or scientific truth. Original Gemini handoff files preserved. CI separately records actual rerun outcomes."
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.2.0",
+  "id": "aerospace.fundamentals.flight-stability",
+  "title": "Flight Stability",
+  "domain": "aerospace",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "aerospace.fundamentals.flight-forces"
+  ],
+  "learning_objectives": [
+    "Define mathematical equilibrium, perturbation, and positive, neutral, and negative stability.",
+    "Distinguish static stability (initial restoring tendency) from dynamic stability (time evolution, damping, oscillation, and convergence).",
+    "Analyze abstract dimensionless scalar recurrence models x_{n+1} = r x_n to classify converging, neutral, diverging, and oscillatory responses.",
+    "Identify pitch, roll, and yaw orientation terminology and connect them descriptively to longitudinal, lateral, and directional stability.",
+    "Distinguish inherent stability from controllability and explain why abstract mathematical stability does not equate to real-world physical flight safety."
+  ],
+  "assumptions": [
+    "Perturbations are modeled as small abstract dimensionless deviations about a reference equilibrium state x_eq = 0.",
+    "Discrete scalar recurrence x_{n+1} = r x_n represents an idealized linear, time-invariant, unforced mathematical analogy rather than a real aircraft equation of motion.",
+    "Descriptive longitudinal, lateral, and directional stability categories assume decoupled small-angle motions about principal body axes.",
+    "External atmospheric disturbances are treated qualitatively as initial perturbations without stochastic turbulence modeling."
+  ],
+  "equations": [
+    {
+      "latex": "x_{n+1} = r x_n, \\quad x_n = r^n x_0",
+      "symbols": [
+        {
+          "symbol": "x_n",
+          "meaning": "Dimensionless perturbation state at discrete step n",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "x_0",
+          "meaning": "Initial dimensionless perturbation at step n = 0",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "r",
+          "meaning": "Dimensionless linear step multiplier governing stability",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "n",
+          "meaning": "Non-negative integer step index",
+          "unit": "1 (dimensionless)"
+        }
+      ]
+    },
+    {
+      "latex": "x_n = x_0 \\rho^n \\cos(n \\omega)",
+      "symbols": [
+        {
+          "symbol": "x_n",
+          "meaning": "Dimensionless discrete damped-oscillator analogy state",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "x_0",
+          "meaning": "Initial dimensionless amplitude",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\rho",
+          "meaning": "Positive dimensionless per-step envelope factor (damping < 1, neutral = 1, divergent > 1)",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\omega",
+          "meaning": "Dimensionless phase advance per step",
+          "unit": "rad"
+        }
+      ]
+    },
+    {
+      "latex": "\\sum M_{\\mathrm{cg}} = 0",
+      "symbols": [
+        {
+          "symbol": "M_{\\mathrm{cg}}",
+          "meaning": "Applied rotational moments about the center of gravity in rotational equilibrium",
+          "unit": "N m"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026_si_brochure",
+    "nelson1998_stability",
+    "faa2023_phak",
+    "nasa_grc_bga_2024",
+    "anderson2022_intro_flight",
+    "elaydi1999_difference",
+    "taylor2005_mechanics"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Independent human scientific peer review and formal rights clearance remain deferred.",
+      "Scalar linear recurrences omit multi-degree-of-freedom coupling (e.g., Dutch roll, phugoid, spiral modes), aerodynamic nonlinearities, stall, and aeroelastic deformation.",
+      "Mathematical asymptotic stability of a toy model does not ensure structural integrity, pilot handling qualities, or physical aviation safety.",
+      "This package strictly excludes flight-controller synthesis, gain tuning, control-surface sizing, aircraft loading/balancing, and operational stability analysis."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

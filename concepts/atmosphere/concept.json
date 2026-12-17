@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.2.0",
+  "id": "aerospace.fundamentals.atmosphere",
+  "title": "Atmosphere",
+  "domain": "aerospace",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "earth-science.atmosphere.weather-climate",
+    "physics.measurement.si-units"
+  ],
+  "learning_objectives": [
+    "Define a planetary atmosphere and explain how gravity and molecular thermal motion govern its vertical distribution.",
+    "Identify Earth's five principal thermal layers (troposphere, stratosphere, mesosphere, thermosphere, and exosphere) and explain why temperature trends reverse between layers.",
+    "Distinguish atmospheric pressure, temperature, and air density and relate them conceptually through the ideal-gas equation of state and hydrostatic equilibrium.",
+    "Explain why real atmospheric observations depart from idealized reference models such as the U.S. Standard Atmosphere, 1976.",
+    "Apply exact SI unit conversions and dimensionless ratio reasoning to synthetic atmospheric comparisons without conflating educational models with operational aviation tools."
+  ],
+  "assumptions": [
+    "Lower-atmosphere bulk gas behavior is approximated as a continuum ideal gas of fixed dry-air composition.",
+    "Conceptual vertical pressure profiles assume local hydrostatic equilibrium without strong vertical accelerations.",
+    "Dimensionless exponential pressure scaling assumes an idealized isothermal column with uniform gravitational acceleration and mean molar mass.",
+    "Canonical thermal layer altitude boundaries represent mid-latitude educational averages rather than fixed global physical walls."
+  ],
+  "equations": [
+    {
+      "latex": "P = \\rho R_{\\mathrm{spec}} T",
+      "symbols": [
+        {
+          "symbol": "P",
+          "meaning": "Static atmospheric pressure",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "\\rho",
+          "meaning": "Air mass density",
+          "unit": "kg m^-3"
+        },
+        {
+          "symbol": "R_{\\mathrm{spec}}",
+          "meaning": "Specific gas constant for dry air",
+          "unit": "J kg^-1 K^-1"
+        },
+        {
+          "symbol": "T",
+          "meaning": "Absolute thermodynamic temperature",
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "latex": "\\frac{dP}{dz} = -\\rho g",
+      "symbols": [
+        {
+          "symbol": "P",
+          "meaning": "Static atmospheric pressure",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "z",
+          "meaning": "Geometric vertical altitude",
+          "unit": "m"
+        },
+        {
+          "symbol": "\\rho",
+          "meaning": "Local air mass density",
+          "unit": "kg m^-3"
+        },
+        {
+          "symbol": "g",
+          "meaning": "Local gravitational acceleration",
+          "unit": "m s^-2"
+        }
+      ]
+    },
+    {
+      "latex": "H = \\frac{R_{\\mathrm{spec}} T}{g}",
+      "symbols": [
+        {
+          "symbol": "H",
+          "meaning": "Isothermal atmospheric pressure scale height",
+          "unit": "m"
+        },
+        {
+          "symbol": "R_{\\mathrm{spec}}",
+          "meaning": "Specific gas constant",
+          "unit": "J kg^-1 K^-1"
+        },
+        {
+          "symbol": "T",
+          "meaning": "Constant column absolute temperature",
+          "unit": "K"
+        },
+        {
+          "symbol": "g",
+          "meaning": "Reference gravitational acceleration",
+          "unit": "m s^-2"
+        }
+      ]
+    },
+    {
+      "latex": "\\frac{P(z)}{P_{\\mathrm{ref}}} = \\exp\\!\\left(-\\frac{z}{H}\\right)",
+      "symbols": [
+        {
+          "symbol": "P(z)/P_{\\mathrm{ref}}",
+          "meaning": "Dimensionless pressure ratio relative to reference level",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "z/H",
+          "meaning": "Dimensionless altitude normalized by scale height",
+          "unit": "1 (dimensionless)"
+        }
+      ]
+    },
+    {
+      "latex": "\\frac{\\rho}{\\rho_{\\mathrm{ref}}} = \\frac{P / P_{\\mathrm{ref}}}{T / T_{\\mathrm{ref}}}",
+      "symbols": [
+        {
+          "symbol": "\\rho/\\rho_{\\mathrm{ref}}",
+          "meaning": "Dimensionless density ratio at fixed gas composition",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "P/P_{\\mathrm{ref}}",
+          "meaning": "Dimensionless pressure ratio",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "T/T_{\\mathrm{ref}}",
+          "meaning": "Dimensionless absolute temperature ratio",
+          "unit": "1 (dimensionless)"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026_si_brochure",
+    "mohr2025_codata2022",
+    "ussa1976",
+    "wallace2006_atmospheric",
+    "noaa2026_layers",
+    "nasa_earth_factsheet_2024",
+    "noaa_gml_co2_2026",
+    "openstax_up1_2016",
+    "openstax_astronomy2e_2022",
+    "anderson2022_intro_flight",
+    "faa2023_phak"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Independent human scientific peer review and formal rights clearance remain deferred.",
+      "Idealized isothermal and standard-atmosphere relations exclude water vapor variability, weather systems, latitudinal tropopause shifts, and space-weather thermospheric heating.",
+      "Continuum fluid assumptions break down in the rarefied upper thermosphere and exosphere where molecular mean free paths become large.",
+      "Educational examples use synthetic dimensionless ratios and must not be used for operational aviation altimetry, flight planning, or weather decision making."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

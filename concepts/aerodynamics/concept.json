@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.2.0",
+  "id": "aerospace.fundamentals.aerodynamics",
+  "title": "Aerodynamics",
+  "domain": "aerospace",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "aerospace.fundamentals.atmosphere",
+    "physics.mechanics.newtons-second-law"
+  ],
+  "learning_objectives": [
+    "Define aerodynamics as the physics of relative motion between a solid body and surrounding gas treated as a continuous fluid.",
+    "Explain conservation of mass and momentum in flow fields using streamlines, pressure distributions, and fluid turning.",
+    "Distinguish laminar and turbulent flow, viscosity, boundary layers, and flow separation as physical mechanisms governing conceptual drag and lift.",
+    "State the strict physical assumptions of Bernoulli's principle and correct common lift misconceptions such as the equal-transit-time fallacy.",
+    "Interpret the Reynolds number and Mach number as dimensionless scientific classification quantities distinguishing viscous and compressibility regimes."
+  ],
+  "assumptions": [
+    "Surrounding air is treated as a continuous fluid medium (continuum hypothesis, small Knudsen number).",
+    "One-dimensional continuity A1*V1 = A2*V2 assumes steady, incompressible flow along an impermeable streamtube.",
+    "Incompressible Bernoulli pressure-velocity relations assume steady, inviscid, incompressible flow along a streamline with negligible body forces, heat addition, and shaft work.",
+    "Critical Reynolds and Mach thresholds represent canonical textbook classification regimes that depend on object geometry and flow disturbances."
+  ],
+  "equations": [
+    {
+      "latex": "A_1 V_1 = A_2 V_2",
+      "symbols": [
+        {
+          "symbol": "A_1, A_2",
+          "meaning": "Cross-sectional areas at stations 1 and 2 of a streamtube",
+          "unit": "m^2"
+        },
+        {
+          "symbol": "V_1, V_2",
+          "meaning": "Mean flow speeds at stations 1 and 2",
+          "unit": "m s^-1"
+        }
+      ]
+    },
+    {
+      "latex": "p + \\frac{1}{2}\\rho V^2 = p_t = \\mathrm{constant}",
+      "symbols": [
+        {
+          "symbol": "p",
+          "meaning": "Static fluid pressure along a streamline",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "\\rho",
+          "meaning": "Constant fluid mass density (incompressible assumption)",
+          "unit": "kg m^-3"
+        },
+        {
+          "symbol": "V",
+          "meaning": "Local flow speed along the streamline",
+          "unit": "m s^-1"
+        },
+        {
+          "symbol": "p_t",
+          "meaning": "Total (stagnation) pressure along the streamline",
+          "unit": "Pa"
+        }
+      ]
+    },
+    {
+      "latex": "C_p = \\frac{p - p_\\infty}{\\frac{1}{2}\\rho V_\\infty^2} = 1 - \\left(\\frac{V}{V_\\infty}\\right)^2",
+      "symbols": [
+        {
+          "symbol": "C_p",
+          "meaning": "Dimensionless pressure coefficient in ideal incompressible flow",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "p - p_\\infty",
+          "meaning": "Local static pressure difference relative to freestream",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "V / V_\\infty",
+          "meaning": "Dimensionless local-to-freestream speed ratio",
+          "unit": "1 (dimensionless)"
+        }
+      ]
+    },
+    {
+      "latex": "\\mathrm{Re} = \\frac{\\rho V L}{\\mu}",
+      "symbols": [
+        {
+          "symbol": "\\mathrm{Re}",
+          "meaning": "Reynolds number (inertial-to-viscous force ratio)",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\rho",
+          "meaning": "Fluid mass density",
+          "unit": "kg m^-3"
+        },
+        {
+          "symbol": "V",
+          "meaning": "Characteristic relative flow speed",
+          "unit": "m s^-1"
+        },
+        {
+          "symbol": "L",
+          "meaning": "Characteristic body or channel length",
+          "unit": "m"
+        },
+        {
+          "symbol": "\\mu",
+          "meaning": "Dynamic viscosity of the fluid",
+          "unit": "Pa s"
+        }
+      ]
+    },
+    {
+      "latex": "M = \\frac{V}{a}",
+      "symbols": [
+        {
+          "symbol": "M",
+          "meaning": "Mach number (flow speed to local sound speed ratio)",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "V",
+          "meaning": "Local or freestream relative flow speed",
+          "unit": "m s^-1"
+        },
+        {
+          "symbol": "a",
+          "meaning": "Local speed of sound in the gas",
+          "unit": "m s^-1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026_si_brochure",
+    "anderson2024_aerodynamics",
+    "anderson2022_intro_flight",
+    "babinsky2003_wings",
+    "reynolds1883_sinuous",
+    "prandtl1928_boundary_layer",
+    "nasa_grc_bga_2024",
+    "openstax_up1_2016",
+    "mit_ocw_16100_2005",
+    "faa2023_phak",
+    "ussa1976"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Independent human scientific peer review and formal rights clearance remain deferred.",
+      "Inviscid Bernoulli relations fail inside viscous boundary layers, across shock waves, in separated wakes, and in unsteady or rotational flows.",
+      "Incompressible approximations lose quantitative accuracy as compressibility grows near and above M = 0.3.",
+      "Educational models presented here are strictly conceptual and must not be used for airfoil design, wing optimization, wind-tunnel construction, or operational aircraft analysis."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}
