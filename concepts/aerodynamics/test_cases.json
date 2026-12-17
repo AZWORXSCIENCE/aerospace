@@ -1,0 +1,127 @@
+{
+  "concept_id": "aerospace.fundamentals.aerodynamics",
+  "version": "0.1.0",
+  "execution_status": "PASS (prototype source execution: 12/12 in Python 3.11.8; post-export repository CI: NOT RUN)",
+  "tolerance_policy": {
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12,
+    "rationale": "Exact rational ratios and algebraic expressions in IEEE-754 double precision warrant 1e-12 absolute and relative tolerances (1e-9 absolute tolerance for large Re ~ 3e5)."
+  },
+  "cases": [
+    {
+      "id": "AER_N01",
+      "category": "normal",
+      "function": "continuity_speed_ratio",
+      "input": {"area_ratio_a1_over_a2": 2.5},
+      "expected": 2.5,
+      "analytical_reference": "Incompressible 1D continuity A1*V1 = A2*V2 gives V2/V1 = A1/A2 = 2.5 exactly.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "AER_I01",
+      "category": "invalid_input",
+      "function": "continuity_speed_ratio",
+      "input": {"area_ratio_a1_over_a2": 0.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Zero area ratio is degenerate/unphysical for a finite streamtube and must raise ValueError."
+    },
+    {
+      "id": "AER_N02",
+      "category": "unit_consistency",
+      "function": "dimensionless_reynolds_number",
+      "input": {"density": 1.2, "speed": 10.0, "characteristic_length": 0.5, "dynamic_viscosity": 0.00002},
+      "expected": 300000.0,
+      "analytical_reference": "Exact arithmetic: (1.2 * 10.0 * 0.5) / (2e-5) = 6.0 / 2e-5 = 300000.0 (dimensionless [1]).",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "AER_D01",
+      "category": "degenerate",
+      "function": "dimensionless_reynolds_number",
+      "input": {"density": 1.0, "speed": 0.0, "characteristic_length": 1.0, "dynamic_viscosity": 1.0},
+      "expected": 0.0,
+      "analytical_reference": "Zero relative flow speed gives Re = 0.0 exactly (static fluid limit).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "AER_N03",
+      "category": "normal",
+      "function": "classify_flow_regime_reynolds",
+      "input": {"reynolds_number": 1500.0},
+      "expected": "laminar",
+      "analytical_reference": "Re = 1500 < 2000 falls in the idealized circular-pipe laminar regime (Reynolds 1883)."
+    },
+    {
+      "id": "AER_B01",
+      "category": "boundary",
+      "function": "classify_flow_regime_reynolds",
+      "input": {"reynolds_number": 2000.0},
+      "expected": "transitional",
+      "analytical_reference": "Lower critical threshold Re = 2000 enters the [2000, 4000] transitional classification band."
+    },
+    {
+      "id": "AER_N04",
+      "category": "normal",
+      "function": "dimensionless_mach_number",
+      "input": {"flow_speed": 68.0, "speed_of_sound": 340.0},
+      "expected": 0.2,
+      "analytical_reference": "Exact ratio: 68 / 340 = 1/5 = 0.2 (dimensionless).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "AER_B02",
+      "category": "boundary",
+      "function": "classify_compressibility_regime",
+      "input": {"mach_number": 0.3},
+      "expected": "compressible_subsonic",
+      "analytical_reference": "M = 0.3 marks the conventional textbook boundary above which incompressible approximation breaks down (Anderson & Cadou 2024)."
+    },
+    {
+      "id": "AER_M01",
+      "category": "mathematical_invariant",
+      "function": "bernoulli_dimensionless_pressure_coeff",
+      "input": {"speed_ratio_v_over_vinf": 0.0},
+      "expected": 1.0,
+      "analytical_reference": "Incompressible stagnation-point invariant: at V/V_inf = 0, C_p = 1 - 0^2 = +1.0 exactly.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "AER_N05",
+      "category": "normal",
+      "function": "bernoulli_dimensionless_pressure_coeff",
+      "input": {"speed_ratio_v_over_vinf": 1.5},
+      "expected": -1.25,
+      "analytical_reference": "Exact arithmetic: 1 - (3/2)^2 = 1 - 9/4 = -5/4 = -1.25 (faster local flow corresponds to lower static pressure along an ideal streamline).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "AER_N06",
+      "category": "model_assumptions",
+      "function": "equal_transit_time_misconception_check",
+      "input": {"upper_path_ratio": 1.05, "observed_speed_ratio": 1.4},
+      "expected": {
+        "equal_transit_required_speed_ratio": 1.05,
+        "transit_time_ratio": 0.75,
+        "equal_transit_holds": false,
+        "upper_arrives_first": true
+      },
+      "analytical_reference": "Exact arithmetic: t_u/t_l = 1.05 / 1.40 = 3/4 = 0.75 < 1; upper parcel arrives first, refuting equal-transit-time assumption (Babinsky 2003).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "AER_I02",
+      "category": "invalid_input",
+      "function": "dimensionless_mach_number",
+      "input": {"flow_speed": 100.0, "speed_of_sound": 0.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Zero sound speed makes Mach number undefined and unphysical; must raise ValueError."
+    }
+  ]
+}

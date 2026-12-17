@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.2.0",
+  "id": "aerospace.fundamentals.orbital-mechanics",
+  "title": "Orbital Mechanics",
+  "domain": "aerospace",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "astronomy.mechanics.gravitation-orbits",
+    "physics.mechanics.energy-conservation"
+  ],
+  "learning_objectives": [
+    "Formulate the idealized Newtonian two-body central-force problem and explain how conservation of angular momentum confines natural orbits to a fixed plane.",
+    "Derive and interpret conic ellipse geometry (semimajor axis, eccentricity, periapsis, apoapsis, semiminor axis, and semi-latus rectum) for bound celestial orbits.",
+    "Derive Kepler's three laws of planetary motion from Newtonian gravitation and conservation of mechanical energy and angular momentum.",
+    "Evaluate bound natural orbital periods, vis-viva speeds, specific mechanical energies, and specific angular momenta using normalized or natural celestial parameters.",
+    "Explain the physical limitations of the two-body approximation, including gravitational perturbations and general relativistic corrections."
+  ],
+  "assumptions": [
+    "Two interacting celestial bodies are modeled as spherically symmetric point masses moving exclusively under mutual Newtonian inverse-square gravitation.",
+    "External gravitational perturbations from third bodies, planetary oblateness, tidal dissipation, atmospheric drag, and radiation pressure are neglected.",
+    "Relativistic spacetime curvature effects (such as Mercury's anomalous perihelion advance) are neglected in the Newtonian baseline.",
+    "Quantitative calculations are restricted to bound elliptical and circular natural orbits (0 <= e < 1, specific energy < 0) in normalized or natural astronomical units."
+  ],
+  "equations": [
+    {
+      "latex": "\\ddot{\\vec{r}} = -\\frac{\\mu}{r^3}\\vec{r}, \\quad \\mu = G(m_1 + m_2)",
+      "symbols": [
+        {
+          "symbol": "\\vec{r}",
+          "meaning": "Relative position vector from primary body to orbiting body",
+          "unit": "m"
+        },
+        {
+          "symbol": "r",
+          "meaning": "Radial separation distance ||r||",
+          "unit": "m"
+        },
+        {
+          "symbol": "\\mu",
+          "meaning": "Two-body gravitational parameter",
+          "unit": "m^3 s^-2"
+        },
+        {
+          "symbol": "G",
+          "meaning": "Newtonian constant of gravitation",
+          "unit": "m^3 kg^-1 s^-2"
+        },
+        {
+          "symbol": "m_1, m_2",
+          "meaning": "Masses of the two gravitating celestial bodies",
+          "unit": "kg"
+        }
+      ]
+    },
+    {
+      "latex": "r(\\nu) = \\frac{a(1 - e^2)}{1 + e \\cos\\nu}",
+      "symbols": [
+        {
+          "symbol": "r(\\nu)",
+          "meaning": "Orbital radius at true anomaly nu",
+          "unit": "m (or normalized length)"
+        },
+        {
+          "symbol": "a",
+          "meaning": "Semimajor axis of bound ellipse",
+          "unit": "m (or normalized length)"
+        },
+        {
+          "symbol": "e",
+          "meaning": "Orbital eccentricity (0 <= e < 1)",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\nu",
+          "meaning": "True anomaly measured from periapsis",
+          "unit": "rad"
+        }
+      ]
+    },
+    {
+      "latex": "\\frac{dA}{dt} = \\frac{h}{2} = \\frac{\\|\\vec{r} \\times \\vec{v}\\|}{2} = \\mathrm{constant}",
+      "symbols": [
+        {
+          "symbol": "dA/dt",
+          "meaning": "Areal velocity swept by the radius vector (Kepler's second law)",
+          "unit": "m^2 s^-1"
+        },
+        {
+          "symbol": "h",
+          "meaning": "Magnitude of specific angular momentum vector",
+          "unit": "m^2 s^-1"
+        },
+        {
+          "symbol": "\\vec{v}",
+          "meaning": "Relative orbital velocity vector",
+          "unit": "m s^-1"
+        }
+      ]
+    },
+    {
+      "latex": "T = 2\\pi \\sqrt{\\frac{a^3}{\\mu}}",
+      "symbols": [
+        {
+          "symbol": "T",
+          "meaning": "Idealized two-body orbital period (Kepler's third law)",
+          "unit": "s (or normalized time)"
+        },
+        {
+          "symbol": "a",
+          "meaning": "Semimajor axis",
+          "unit": "m (or normalized length)"
+        },
+        {
+          "symbol": "\\mu",
+          "meaning": "Gravitational parameter G(m_1 + m_2)",
+          "unit": "m^3 s^-2 (or normalized L^3 T^-2)"
+        }
+      ]
+    },
+    {
+      "latex": "\\varepsilon = \\frac{v^2}{2} - \\frac{\\mu}{r} = -\\frac{\\mu}{2a}, \\quad v = \\sqrt{\\mu\\left(\\frac{2}{r} - \\frac{1}{a}\\right)}",
+      "symbols": [
+        {
+          "symbol": "\\varepsilon",
+          "meaning": "Specific mechanical orbital energy (negative for bound orbits)",
+          "unit": "J kg^-1 (m^2 s^-2)"
+        },
+        {
+          "symbol": "v",
+          "meaning": "Instantaneous relative orbital speed (vis-viva equation)",
+          "unit": "m s^-1"
+        },
+        {
+          "symbol": "r",
+          "meaning": "Instantaneous orbital radius",
+          "unit": "m"
+        },
+        {
+          "symbol": "a",
+          "meaning": "Semimajor axis",
+          "unit": "m"
+        },
+        {
+          "symbol": "\\mu",
+          "meaning": "Gravitational parameter",
+          "unit": "m^3 s^-2"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026_si_brochure",
+    "mohr2025_codata2022",
+    "iau2015_resb3",
+    "curtis2020_orbital",
+    "bate2020_astrodynamics",
+    "taylor2005_mechanics",
+    "murray1999_ssd",
+    "openstax_astronomy2e_2022",
+    "openstax_up1_2016",
+    "anderson2022_intro_flight",
+    "mit_ocw_1607_2009",
+    "nasa_earth_factsheet_2024",
+    "nasa_moon_factsheet_2024"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Independent human scientific peer review and formal rights clearance remain deferred.",
+      "The isolated two-body Newtonian model cannot capture N-body perturbations, planetary oblateness, tidal evolution, or general relativistic precession.",
+      "Numerical examples apply strictly to natural celestial bodies or normalized synthetic parameters.",
+      "Spacecraft launch trajectories, orbital transfers, injection maneuvers, targeting, guidance, and operational mission design are explicitly excluded."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

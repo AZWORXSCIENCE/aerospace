@@ -1,0 +1,137 @@
+{
+  "concept_id": "aerospace.fundamentals.satellite-motion",
+  "version": "0.1.0",
+  "execution_status": "PASS (prototype source execution: 12/12 in Python 3.11.8; post-export repository CI: NOT RUN)",
+  "tolerance_policy": {
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12,
+    "rationale": "Exact fractional powers, unit-vector norms, rational resonance identities, and synodic formulas in IEEE-754 double precision match analytical expectations well within 1e-12 (1e-9 relative tolerance on small ~1e-7 observational Laplace residual)."
+  },
+  "cases": [
+    {
+      "id": "SAT_N01",
+      "category": "normal",
+      "function": "kepler_period_ratio_from_semimajor_axes",
+      "input": {"a1": 1.0, "a2": 4.0},
+      "expected": 8.0,
+      "analytical_reference": "Exact Kepler third-law scaling: (4/1)^(3/2) = 4 * sqrt(4) = 8.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SAT_M01",
+      "category": "mathematical_invariant",
+      "function": "semimajor_axis_ratio_from_period_ratio",
+      "input": {"period_ratio_t2_over_t1": 8.0},
+      "expected": 4.0,
+      "analytical_reference": "Exact inverse Kepler scaling: 8^(2/3) = (2^3)^(2/3) = 2^2 = 4.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SAT_N02",
+      "category": "normal",
+      "function": "mean_motion_from_period",
+      "input": {"period": 4.0},
+      "expected": 1.5707963267948966,
+      "analytical_reference": "Exact mean angular rate: n = 2*pi / 4 = pi/2 = 1.5707963267948966 rad per time unit.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SAT_B01",
+      "category": "boundary",
+      "function": "classify_orbital_inclination",
+      "input": {"inclination_deg": 90.0},
+      "expected": "polar",
+      "analytical_reference": "Exact geometric boundary i = 90 deg passes over the primary's poles (polar orbit)."
+    },
+    {
+      "id": "SAT_C01",
+      "category": "coordinate_convention",
+      "function": "classify_orbital_inclination",
+      "input": {"inclination_deg": 120.0},
+      "expected": "inclined_retrograde",
+      "analytical_reference": "Inclination strictly between 90 deg and 180 deg moves opposite to the primary's reference rotation (inclined retrograde)."
+    },
+    {
+      "id": "SAT_G01",
+      "category": "geometric_consistency",
+      "function": "orbital_plane_normal_vector",
+      "input": {"inclination_deg": 90.0, "ascending_node_deg": 90.0},
+      "expected": [1.0, 0.0, 0.0],
+      "analytical_reference": "Exact unit normal: (sin 90*sin 90, -cos 90*sin 90, cos 90) = (1, 0, 0) with unit norm ||h_hat|| = 1.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SAT_G02",
+      "category": "coordinate_convention",
+      "function": "orbital_plane_normal_vector",
+      "input": {"inclination_deg": 0.0, "ascending_node_deg": 45.0},
+      "expected": [0.0, 0.0, 1.0],
+      "analytical_reference": "Equatorial prograde plane (i = 0 deg) always has normal vector +z = (0, 0, 1) regardless of ascending node.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SAT_N03",
+      "category": "normal",
+      "function": "check_mean_motion_resonance",
+      "input": {
+        "period_inner": 1.769138,
+        "period_outer": 3.551181,
+        "p_outer_orbits": 1,
+        "q_inner_orbits": 2,
+        "tolerance": 0.01
+      },
+      "expected": {
+        "observed_period_ratio": 2.007294512920982,
+        "target_period_ratio": 2.0,
+        "relative_deviation": 0.0036472564604909356,
+        "within_tolerance": true
+      },
+      "analytical_reference": "NASA NSSDCA observed Io-Europa periods: 3.551181/1.769138 = 2.007294512920982, deviating by 0.3647% from ideal 2:1 resonance (within 1% tolerance).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SAT_M02",
+      "category": "mathematical_invariant",
+      "function": "laplace_resonance_residual",
+      "input": {"period_1": 1.0, "period_2": 2.0, "period_3": 4.0},
+      "expected": 0.0,
+      "analytical_reference": "Exact synthetic 4:2:1 hierarchy: (n1 - 3*n2 + 2*n3)/n1 = 1 - 3*(1/2) + 2*(1/4) = 1 - 1.5 + 0.5 = 0.0 identically.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SAT_N04",
+      "category": "model_assumptions",
+      "function": "laplace_resonance_residual",
+      "input": {"period_1": 1.769138, "period_2": 3.551181, "period_3": 7.154553},
+      "expected": -1.4070441779246148e-07,
+      "analytical_reference": "Observed NASA NSSDCA Io-Europa-Ganymede periods satisfy 1 - 3*(1.769138/3.551181) + 2*(1.769138/7.154553) = -1.407044178e-7 (exact to ~1.4e-7 despite ~0.7%-1.5% pairwise ratio offsets).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-9
+    },
+    {
+      "id": "SAT_N05",
+      "category": "normal",
+      "function": "synodic_period_coplanar_prograde",
+      "input": {"period_inner": 2.0, "period_outer": 6.0},
+      "expected": 3.0,
+      "analytical_reference": "Exact rational arithmetic: T_syn = (2 * 6) / (6 - 2) = 12 / 4 = 3.0 time units.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SAT_I01",
+      "category": "invalid_input",
+      "function": "classify_orbital_inclination",
+      "input": {"inclination_deg": 185.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Orbital inclination is geometrically restricted to [0, 180] degrees; 185 deg must raise ValueError."
+    }
+  ]
+}

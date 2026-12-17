@@ -1,0 +1,142 @@
+{
+  "concept_id": "aerospace.fundamentals.flight-forces",
+  "version": "0.1.0",
+  "execution_status": "PASS (prototype source execution: 12/12 in Python 3.11.8; post-export repository CI: NOT RUN)",
+  "tolerance_policy": {
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12,
+    "rationale": "2D vector arithmetic and trigonometric projections use IEEE-754 double precision; 1e-12 safely accounts for radian conversion rounding (e.g. cos(90 deg) ~ 6.12e-17)."
+  },
+  "cases": [
+    {
+      "id": "FLT_N01",
+      "category": "normal",
+      "function": "add_vectors_2d",
+      "input": {"vectors": [[3.0, -2.0], [-1.5, 5.0], [0.5, -3.0]]},
+      "expected": [2.0, 0.0],
+      "analytical_reference": "Componentwise hand sum: Fx = 3.0 - 1.5 + 0.5 = 2.0; Fy = -2.0 + 5.0 - 3.0 = 0.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "FLT_D01",
+      "category": "degenerate",
+      "function": "add_vectors_2d",
+      "input": {"vectors": []},
+      "expected": [0.0, 0.0],
+      "analytical_reference": "Additive identity of 2D Euclidean vector space: empty sum equals zero vector (0, 0).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "FLT_G01",
+      "category": "geometric_consistency",
+      "function": "vector_magnitude_2d",
+      "input": {"fx": 3.0, "fy": -4.0},
+      "expected": 5.0,
+      "analytical_reference": "Exact 3-4-5 Pythagorean triple: sqrt(3^2 + (-4)^2) = sqrt(25) = 5.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "FLT_M01",
+      "category": "mathematical_invariant",
+      "function": "four_force_resultant",
+      "input": {"lift": 1.0, "weight": 1.0, "drag": 0.25, "thrust": 0.25},
+      "expected": [0.0, 0.0],
+      "analytical_reference": "Balanced idealized four-force cancellation: Fx = 0.25 - 0.25 = 0.0, Fy = 1.0 - 1.0 = 0.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "FLT_C01",
+      "category": "coordinate_convention",
+      "function": "four_force_resultant",
+      "input": {"lift": 1.2, "weight": 1.0, "drag": 0.5, "thrust": 0.3},
+      "expected": [-0.2, 0.2],
+      "analytical_reference": "With +x forward and +y upward: Fx = T - D = 0.3 - 0.5 = -0.2 (net rearward), Fy = L - W = 1.2 - 1.0 = +0.2 (net upward).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "FLT_N02",
+      "category": "normal",
+      "function": "classify_force_balance",
+      "input": {"lift": 1.0, "weight": 1.0, "drag": 0.2, "thrust": 0.2},
+      "expected": {
+        "net_fx": 0.0,
+        "net_fy": 0.0,
+        "net_magnitude": 0.0,
+        "horizontal_state": "balanced",
+        "vertical_state": "balanced",
+        "in_equilibrium": true
+      },
+      "analytical_reference": "Exact force balance L = W and T = D yields zero resultant and translational equilibrium.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "FLT_N03",
+      "category": "normal",
+      "function": "classify_force_balance",
+      "input": {"lift": 0.8, "weight": 1.0, "drag": 0.2, "thrust": 0.5},
+      "expected": {
+        "net_fx": 0.3,
+        "net_fy": -0.2,
+        "net_magnitude": 0.36055512754639896,
+        "horizontal_state": "forward_acceleration",
+        "vertical_state": "downward_acceleration",
+        "in_equilibrium": false
+      },
+      "analytical_reference": "Fx = 0.5 - 0.2 = +0.3 (forward acceleration), Fy = 0.8 - 1.0 = -0.2 (downward acceleration), ||F|| = sqrt(0.09 + 0.04) = sqrt(0.13) = 0.36055512754639896.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "FLT_N04",
+      "category": "normal",
+      "function": "dimensionless_acceleration_2d",
+      "input": {"net_fx": 0.6, "net_fy": -0.3, "mass_star": 1.5},
+      "expected": [0.4, -0.2],
+      "analytical_reference": "Newton's second law a* = F*/m*: ax = 0.6/1.5 = 0.4, ay = -0.3/1.5 = -0.2 exactly.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "FLT_C02",
+      "category": "coordinate_convention",
+      "function": "resolve_force_components",
+      "input": {"magnitude": 2.0, "angle_deg": 60.0},
+      "expected": [1.0, 1.7320508075688772],
+      "analytical_reference": "Exact trigonometric values: 2*cos(60 deg) = 2*(1/2) = 1.0; 2*sin(60 deg) = 2*(sqrt(3)/2) = sqrt(3) = 1.7320508075688772.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "FLT_B01",
+      "category": "boundary",
+      "function": "resolve_force_components",
+      "input": {"magnitude": 1.0, "angle_deg": 90.0},
+      "expected": [0.0, 1.0],
+      "analytical_reference": "90 deg counterclockwise from +x aligns with +y: (cos 90 deg, sin 90 deg) = (0, 1).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "FLT_I01",
+      "category": "invalid_input",
+      "function": "four_force_resultant",
+      "input": {"lift": -0.5, "weight": 1.0, "drag": 0.2, "thrust": 0.2},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Scalar force magnitude cannot be negative; must raise ValueError."
+    },
+    {
+      "id": "FLT_I02",
+      "category": "invalid_input",
+      "function": "dimensionless_acceleration_2d",
+      "input": {"net_fx": 1.0, "net_fy": 0.0, "mass_star": 0.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Zero mass violates m* > 0 in Newton's second law a* = F*/m*; must raise ValueError."
+    }
+  ]
+}

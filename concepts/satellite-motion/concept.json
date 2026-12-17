@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.2.0",
+  "id": "aerospace.fundamentals.satellite-motion",
+  "title": "Satellite Motion",
+  "domain": "aerospace",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "aerospace.fundamentals.orbital-mechanics"
+  ],
+  "learning_objectives": [
+    "Define natural and artificial satellites and clearly distinguish natural celestial dynamics from human spacecraft engineering and operations.",
+    "Apply Keplerian period scaling, mean motion, and synodic relative-motion relations to natural planet-moon systems.",
+    "Describe orbital plane geometry using inclination and unit angular-momentum normal vectors, and explain how observer reference frames shape apparent motion.",
+    "Explain conceptually how tidal interactions, synchronous rotation, orbital resonances (such as the Galilean 4:2:1 Laplace resonance), and perturbations modify idealized orbits.",
+    "Summarize civilian scientific roles of artificial satellites in Earth observation and space astronomy alongside orbital debris as a scientific and environmental sustainability challenge."
+  ],
+  "assumptions": [
+    "Keplerian period ratios T2/T1 = (a2/a1)^(3/2) assume negligible satellite masses relative to a shared spherical central planet (m_sat << M_primary).",
+    "Orbital plane normal-vector geometry assumes a fixed inertial reference frame defined by a primary's equatorial plane and reference direction.",
+    "Synodic period calculations assume idealized coplanar, circular, prograde orbits with constant mean angular rates.",
+    "Descriptions of artificial satellites, civilian Earth observation, space astronomy, and orbital debris are strictly qualitative and scientific rather than operational."
+  ],
+  "equations": [
+    {
+      "latex": "\\frac{T_2}{T_1} = \\left(\\frac{a_2}{a_1}\\right)^{3/2}",
+      "symbols": [
+        {
+          "symbol": "T_1, T_2",
+          "meaning": "Orbital periods of two natural satellites sharing a central primary",
+          "unit": "s (or days)"
+        },
+        {
+          "symbol": "a_1, a_2",
+          "meaning": "Semimajor axes of the two satellites",
+          "unit": "m (or normalized length)"
+        }
+      ]
+    },
+    {
+      "latex": "n = \\frac{2\\pi}{T}",
+      "symbols": [
+        {
+          "symbol": "n",
+          "meaning": "Mean orbital angular rate (mean motion)",
+          "unit": "rad s^-1 (or rad day^-1)"
+        },
+        {
+          "symbol": "T",
+          "meaning": "Orbital period",
+          "unit": "s (or days)"
+        }
+      ]
+    },
+    {
+      "latex": "\\hat{h} = (\\sin\\Omega \\sin i,\\; -\\cos\\Omega \\sin i,\\; \\cos i)",
+      "symbols": [
+        {
+          "symbol": "\\hat{h}",
+          "meaning": "Unit normal vector perpendicular to the orbital plane",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "i",
+          "meaning": "Orbital inclination relative to the reference equatorial plane (0 <= i <= pi)",
+          "unit": "rad (or deg)"
+        },
+        {
+          "symbol": "\\Omega",
+          "meaning": "Longitude of the ascending node",
+          "unit": "rad (or deg)"
+        }
+      ]
+    },
+    {
+      "latex": "\\frac{1}{T_{\\mathrm{syn}}} = \\frac{1}{T_{\\mathrm{in}}} - \\frac{1}{T_{\\mathrm{out}}}",
+      "symbols": [
+        {
+          "symbol": "T_{\\mathrm{syn}}",
+          "meaning": "Synodic alignment period for coplanar prograde circular bodies",
+          "unit": "s (or normalized time)"
+        },
+        {
+          "symbol": "T_{\\mathrm{in}}",
+          "meaning": "Shorter orbital period of inner body",
+          "unit": "s (or normalized time)"
+        },
+        {
+          "symbol": "T_{\\mathrm{out}}",
+          "meaning": "Longer orbital period of outer body",
+          "unit": "s (or normalized time)"
+        }
+      ]
+    },
+    {
+      "latex": "\\Delta_{\\mathrm{Laplace}} = \\frac{n_1 - 3n_2 + 2n_3}{n_1}",
+      "symbols": [
+        {
+          "symbol": "\\Delta_{\\mathrm{Laplace}}",
+          "meaning": "Dimensionless normalized three-body Laplace resonance residual",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "n_1, n_2, n_3",
+          "meaning": "Mean motions of three resonant satellites ordered inner to outer",
+          "unit": "rad s^-1 (or rad day^-1)"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026_si_brochure",
+    "mohr2025_codata2022",
+    "iau2015_resb3",
+    "murray1999_ssd",
+    "curtis2020_orbital",
+    "openstax_astronomy2e_2022",
+    "nasa_earth_factsheet_2024",
+    "nasa_moon_factsheet_2024",
+    "nasa_jovian_sats_2023",
+    "ilrs_lunar_2026",
+    "kessler1978_debris",
+    "esa2026_space_env",
+    "iadc2025_mitigation",
+    "esa_copernicus_2026",
+    "nasa_earthdata_2026",
+    "nasa_hubble_2026",
+    "nasa_webb_2026"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Independent human scientific peer review and formal rights clearance remain deferred.",
+      "Idealized Keplerian scaling omits mutual moon perturbations, planetary oblateness J2, tidal dissipation, and non-gravitational forces such as upper-atmosphere drag.",
+      "Space debris population figures combine catalogued radar/optical observations with statistical environment models (e.g., ESA MASTER) that evolve rapidly with launch activity.",
+      "Real-time satellite tracking, ephemeris propagation, ground-track computation, collision avoidance, interception, and spacecraft maneuver planning are strictly excluded."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

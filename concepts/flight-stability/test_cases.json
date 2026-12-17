@@ -1,0 +1,138 @@
+{
+  "concept_id": "aerospace.fundamentals.flight-stability",
+  "version": "0.1.0",
+  "execution_status": "PASS (prototype source execution: 12/12 in Python 3.11.8; post-export repository CI: NOT RUN)",
+  "tolerance_policy": {
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12,
+    "rationale": "Exact rational powers and elementary trigonometric evaluations in double precision match analytical values within 1e-14; 1e-12 provides deterministic cross-platform tolerance."
+  },
+  "cases": [
+    {
+      "id": "STB_N01",
+      "category": "normal",
+      "function": "iterate_scalar_perturbation",
+      "input": {"x0": 1.0, "multiplier": 0.5, "steps": 4},
+      "expected": [1.0, 0.5, 0.25, 0.125, 0.0625],
+      "analytical_reference": "Exact geometric sequence (1/2)^n for n=0..4: [1, 1/2, 1/4, 1/8, 1/16].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STB_N02",
+      "category": "normal",
+      "function": "iterate_scalar_perturbation",
+      "input": {"x0": 2.0, "multiplier": -0.5, "steps": 3},
+      "expected": [2.0, -1.0, 0.5, -0.25],
+      "analytical_reference": "Exact damped alternating sequence 2*(-1/2)^n: [2, -1, 0.5, -0.25] (damped oscillatory convergence).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STB_M01",
+      "category": "mathematical_invariant",
+      "function": "closed_form_scalar_perturbation",
+      "input": {"x0": 1.0, "multiplier": -1.5, "step": 3},
+      "expected": -3.375,
+      "analytical_reference": "Exact analytical identity x_3 = 1.0 * (-3/2)^3 = -27/8 = -3.375 (divergent oscillation).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STB_D01",
+      "category": "degenerate",
+      "function": "iterate_scalar_perturbation",
+      "input": {"x0": 0.0, "multiplier": 2.5, "steps": 3},
+      "expected": [0.0, 0.0, 0.0, 0.0],
+      "analytical_reference": "Fixed-point invariant: equilibrium x_0 = 0 remains at 0 for all steps even when |r| > 1.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STB_B01",
+      "category": "boundary",
+      "function": "classify_scalar_recurrence_stability",
+      "input": {"multiplier": 1.0},
+      "expected": {
+        "stability": "neutrally_stable",
+        "mode": "constant_offset",
+        "oscillatory": false,
+        "converges_to_equilibrium": false
+      },
+      "analytical_reference": "Exact neutral stability boundary r = +1: x_n = x_0 remains permanently unchanged (Elaydi 1999)."
+    },
+    {
+      "id": "STB_B02",
+      "category": "boundary",
+      "function": "classify_scalar_recurrence_stability",
+      "input": {"multiplier": -1.0},
+      "expected": {
+        "stability": "neutrally_stable",
+        "mode": "undamped_oscillatory",
+        "oscillatory": true,
+        "converges_to_equilibrium": false
+      },
+      "analytical_reference": "Exact neutral oscillatory boundary r = -1: x_n = (-1)^n x_0 oscillates indefinitely with constant amplitude."
+    },
+    {
+      "id": "STB_N03",
+      "category": "normal",
+      "function": "classify_scalar_recurrence_stability",
+      "input": {"multiplier": -1.2},
+      "expected": {
+        "stability": "unstable",
+        "mode": "divergent_oscillatory",
+        "oscillatory": true,
+        "converges_to_equilibrium": false
+      },
+      "analytical_reference": "For r = -1.2 < -1, |r| > 1 causes unbounded alternating divergence (oscillatory instability)."
+    },
+    {
+      "id": "STB_N04",
+      "category": "model_assumptions",
+      "function": "classify_conceptual_static_dynamic",
+      "input": {"initial_tendency": "restoring", "time_envelope": "growing"},
+      "expected": "statically_stable_dynamically_unstable",
+      "analytical_reference": "Classical flight-stability principle (Nelson 1998; FAA PHAK Ch. 5): an initial restoring tendency can still overshoot with growing amplitude if damping is negative."
+    },
+    {
+      "id": "STB_I01",
+      "category": "invalid_input",
+      "function": "classify_conceptual_static_dynamic",
+      "input": {"initial_tendency": "diverging", "time_envelope": "decaying"},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Positive static stability is a necessary condition for passive dynamic stability in unforced linear systems; diverging+decaying is physically inconsistent and must raise ValueError."
+    },
+    {
+      "id": "STB_N05",
+      "category": "normal",
+      "function": "damped_discrete_oscillator_samples",
+      "input": {"x0": 1.0, "envelope_factor": 0.5, "angular_step_rad": 1.5707963267948966, "steps": 4},
+      "expected": [1.0, 0.0, -0.25, 0.0, 0.0625],
+      "analytical_reference": "Exact analytical formula x_n = (0.5)^n * cos(n*pi/2): n=0 -> 1; n=1 -> 0; n=2 -> -0.25; n=3 -> 0; n=4 -> +0.0625.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "STB_C01",
+      "category": "coordinate_convention",
+      "function": "describe_principal_rotation_axis",
+      "input": {"motion_name": "pitch"},
+      "expected": {
+        "motion": "pitch",
+        "axis": "lateral_axis",
+        "stability_category": "longitudinal_stability",
+        "orientation_change": "nose_up_or_down"
+      },
+      "analytical_reference": "NASA GRC / FAA PHAK convention: pitch occurs about the lateral (wing-to-wing) axis and corresponds to longitudinal stability."
+    },
+    {
+      "id": "STB_I02",
+      "category": "invalid_input",
+      "function": "iterate_scalar_perturbation",
+      "input": {"x0": 1.0, "multiplier": 0.5, "steps": -1},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Negative step count is invalid for forward recurrence iteration and must raise ValueError."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.2.0",
+  "id": "aerospace.fundamentals.flight-forces",
+  "title": "Flight Forces",
+  "domain": "aerospace",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "aerospace.fundamentals.aerodynamics",
+    "math.geometry.vectors-2d"
+  ],
+  "learning_objectives": [
+    "Define lift, weight, drag, and descriptive thrust and distinguish aerodynamic surface forces from gravitational body forces.",
+    "Specify standard 2D coordinate and airflow-aligned direction conventions for flight forces.",
+    "Compute abstract dimensionless resultant force vectors and distinguish idealized translational equilibrium from accelerated motion using Newton's laws.",
+    "Differentiate mass from weight and explain qualitatively how changes in atmospheric or motion conditions alter force balance.",
+    "Explain why introductory four-force diagrams are point-mass idealizations rather than complete descriptions of three-dimensional rigid-body aircraft dynamics."
+  ],
+  "assumptions": [
+    "All forces are represented as abstract dimensionless vectors acting concurrently at a single point mass in a two-dimensional plane.",
+    "The standard reference frame aligns +x forward opposite to steady relative airflow and +y upward perpendicular to horizontal flight.",
+    "Equilibrium refers strictly to steady unaccelerated translational motion (net force equal to zero), neglecting rotational moments and center-of-pressure offsets.",
+    "Mass is treated as a positive constant scalar over the conceptual time interval, ignoring fuel burn or variable mass distribution."
+  ],
+  "equations": [
+    {
+      "latex": "\\vec{F}_{\\mathrm{net}}^* = \\vec{L}^* + \\vec{W}^* + \\vec{D}^* + \\vec{T}^* = (T^* - D^*)\\hat{i} + (L^* - W^*)\\hat{j}",
+      "symbols": [
+        {
+          "symbol": "\\vec{F}_{\\mathrm{net}}^*",
+          "meaning": "Dimensionless resultant force vector in 2D aligned frame",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "L^*, W^*, D^*, T^*",
+          "meaning": "Abstract non-negative dimensionless magnitudes of lift, weight, drag, and thrust",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\hat{i}, \\hat{j}",
+          "meaning": "Orthonormal unit basis vectors along +x (forward) and +y (upward)",
+          "unit": "1 (dimensionless)"
+        }
+      ]
+    },
+    {
+      "latex": "\\vec{F}_{\\mathrm{net}}^* = m^* \\vec{a}^*",
+      "symbols": [
+        {
+          "symbol": "\\vec{F}_{\\mathrm{net}}^*",
+          "meaning": "Dimensionless net force vector",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "m^*",
+          "meaning": "Abstract positive dimensionless mass",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\vec{a}^*",
+          "meaning": "Abstract dimensionless translational acceleration vector",
+          "unit": "1 (dimensionless)"
+        }
+      ]
+    },
+    {
+      "latex": "W = m g",
+      "symbols": [
+        {
+          "symbol": "W",
+          "meaning": "Gravitational weight force magnitude",
+          "unit": "N"
+        },
+        {
+          "symbol": "m",
+          "meaning": "Inertial and gravitational mass",
+          "unit": "kg"
+        },
+        {
+          "symbol": "g",
+          "meaning": "Local gravitational acceleration magnitude",
+          "unit": "m s^-2"
+        }
+      ]
+    },
+    {
+      "latex": "F_x^* = F^* \\cos\\theta, \\quad F_y^* = F^* \\sin\\theta",
+      "symbols": [
+        {
+          "symbol": "F_x^*, F_y^*",
+          "meaning": "Cartesian components of an abstract dimensionless force vector",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "F^*",
+          "meaning": "Non-negative dimensionless force magnitude",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\theta",
+          "meaning": "Orientation angle measured counterclockwise from +x axis",
+          "unit": "rad"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026_si_brochure",
+    "nasa_grc_bga_2024",
+    "faa2023_phak",
+    "anderson2022_intro_flight",
+    "anderson2024_aerodynamics",
+    "openstax_up1_2016",
+    "taylor2005_mechanics",
+    "mit_ocw_1607_2009",
+    "nelson1998_stability"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Independent human scientific peer review and formal rights clearance remain deferred.",
+      "Four-force diagrams omit aerodynamic pitching, rolling, and yawing moments, thrust-line offsets, structural flexibility, and three-dimensional coupling.",
+      "Real flight involves continuously varying wind gusts, non-collinear force vectors in climbs/turns, and changing mass.",
+      "Dimensionless vector computations are strictly educational and must not be used for aircraft performance, thrust sizing, takeoff/landing calculations, or flight operations."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}
